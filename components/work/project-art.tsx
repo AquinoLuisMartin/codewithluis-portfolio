@@ -1,5 +1,5 @@
-import Image from "next/image";
-import type { CoverArt, Project } from "@/content/site";
+import type { ReactNode } from "react";
+import type { CoverArt } from "@/content/types";
 
 /** A small app window: sidebar, chart and list. */
 function InterfaceArt() {
@@ -108,37 +108,8 @@ function SignalArt() {
   );
 }
 
-const art: Record<CoverArt, () => React.ReactNode> = {
+export const projectArt: Record<CoverArt, () => ReactNode> = {
   interface: InterfaceArt,
   orbit: OrbitArt,
   signal: SignalArt,
 };
-
-export function ProjectCover({ project }: { project: Project }) {
-  const Art = art[project.cover];
-
-  return (
-    <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-gray-200 bg-linear-to-b from-gray-50 to-background shadow-rest transition-[transform,box-shadow] duration-[420ms] ease-settle group-hover/project:-translate-y-0.5 group-hover/project:shadow-lift">
-      <div className="absolute inset-0 transition-transform duration-500 ease-settle group-hover/project:scale-[1.04]">
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={project.imageAlt ?? `${project.title} preview`}
-            fill
-            sizes="(min-width: 72rem) 40rem, (min-width: 48rem) 55vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <svg aria-hidden viewBox="0 0 640 440" fill="none" className="size-full">
-            <Art />
-          </svg>
-        )}
-      </div>
-      {/* Inset hairline frame */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-[5px] rounded-[11px] border border-gray-200"
-      />
-    </div>
-  );
-}

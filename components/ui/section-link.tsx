@@ -3,7 +3,7 @@
 import type { ComponentProps, MouseEvent } from "react";
 
 type SectionLinkProps = Omit<ComponentProps<"a">, "href"> & {
-  /** The id of the element to scroll to, e.g. "work". */
+  /** The id of the element to scroll to, e.g. "main". */
   to: string;
 };
 
@@ -32,7 +32,5 @@ export function SectionLink({ to, onClick, ...props }: SectionLinkProps) {
     }
   }
 
-  return (
-    <a {...props} href={to === "top" ? "/" : `#${to}`} onClick={handleClick} />
-  );
+  return <a {...props} href={`#${to}`} onClick={handleClick} />;
 }

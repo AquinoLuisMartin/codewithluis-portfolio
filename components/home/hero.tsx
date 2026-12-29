@@ -1,31 +1,25 @@
-import type { CSSProperties } from "react";
-import type { SiteContent } from "@/content/site";
-import { ResumeCard } from "./resume-card";
-import { SectionLink } from "./section-link";
-import { SocialPill, primaryPill } from "./smart-link";
-
-const delay = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
+import Link from "next/link";
+import { SocialPill, primaryPill } from "@/components/ui/pill";
+import { pages } from "@/content/pages";
+import type { SiteContent } from "@/content/types";
+import { riseDelay } from "@/lib/motion";
+import { Portrait } from "./portrait";
 
 export function Hero({ site }: { site: SiteContent }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pt-36 pb-32 lg:pt-44 lg:pb-40"
+      className="relative flex flex-1 items-center overflow-hidden pt-28 pb-20 lg:pt-32 lg:pb-24"
     >
-      <div
-        aria-hidden
-        className="halftone absolute inset-x-0 bottom-0 h-28 lg:h-36 [mask-image:radial-gradient(ellipse_65%_50%_at_65%_50%,black,transparent)]"
-      />
-
-      <div className="container-page relative grid items-center gap-16 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-24">
+      <div className="container-page relative grid items-center gap-14 md:grid-cols-[minmax(0,1fr)_19rem] md:gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_28rem]">
         <div>
-          <p className="rise micro text-gray-500" style={delay(50)}>
+          <p className="rise micro text-gray-500" style={riseDelay(50)}>
             {site.greeting}
           </p>
           <h1
             id="hero-title"
-            className="rise mt-5 max-w-[17ch] font-pixel text-[clamp(2.75rem,7vw,5rem)] leading-none text-balance"
-            style={delay(120)}
+            className="rise mt-5 max-w-[17ch] font-pixel text-[clamp(2.5rem,7vw,5rem)] leading-none text-balance"
+            style={riseDelay(120)}
           >
             {/* Keep hyphenated words such as "full-stack" on one line. */}
             {site.headline.split(/(\S+-\S+)/).map((part, index) =>
@@ -40,20 +34,23 @@ export function Hero({ site }: { site: SiteContent }) {
           </h1>
           <p
             className="rise mt-6 max-w-md text-[17px] text-gray-500"
-            style={delay(190)}
+            style={riseDelay(190)}
           >
             {site.pitch}
           </p>
 
-          <div className="rise mt-8 flex flex-wrap gap-2" style={delay(260)}>
+          <div
+            className="rise mt-8 flex flex-wrap gap-2"
+            style={riseDelay(260)}
+          >
             {site.email ? (
               <a href={`mailto:${site.email}`} className={primaryPill}>
                 Email
               </a>
             ) : (
-              <SectionLink to="contact" className={primaryPill}>
+              <Link href={pages.contact.href} className={primaryPill}>
                 Get in touch
-              </SectionLink>
+              </Link>
             )}
             {site.socials.map((social) => (
               <SocialPill key={social.label} {...social} />
@@ -62,7 +59,7 @@ export function Hero({ site }: { site: SiteContent }) {
 
           <ul
             className="rise micro mt-10 flex flex-wrap gap-x-6 gap-y-2 text-gray-500"
-            style={delay(330)}
+            style={riseDelay(330)}
           >
             {site.facts.map((fact) => (
               <li key={fact}>{fact}</li>
@@ -70,8 +67,12 @@ export function Hero({ site }: { site: SiteContent }) {
           </ul>
         </div>
 
-        <div className="rise md:justify-self-end" style={delay(330)}>
-          <ResumeCard {...site.resume} />
+        <div
+          // Reaches into the bottom padding, so the photo fades out near the edge.
+          className="rise mx-auto -mb-16 w-full max-w-sm md:max-w-none md:self-end lg:-mb-20"
+          style={riseDelay(330)}
+        >
+          <Portrait photo={site.portrait} />
         </div>
       </div>
     </section>

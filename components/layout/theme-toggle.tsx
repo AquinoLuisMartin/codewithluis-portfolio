@@ -91,7 +91,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       aria-label={`Theme: ${theme}. Switch to ${next}.`}
       title={`Theme: ${theme}`}
-      className="grid size-9 cursor-pointer place-items-center rounded-full text-gray-500 transition-colors duration-200 hover:text-ink"
+      className="grid size-9 cursor-pointer place-items-center rounded-full text-gray-500 transition-colors duration-200 hover:text-ink pointer-coarse:size-11"
     >
       <svg
         aria-hidden

@@ -1,91 +1,12 @@
 /**
- * All editable portfolio content lives here.
+ * All editable portfolio content lives here. Page titles and intros are in
+ * ./pages.ts, and the available fields are described in ./types.ts.
  *
  * Anything in [brackets] is a placeholder. Links without an `href` render as
  * inactive text, so fill them in when you have a real URL.
  */
 
-export type SiteLink = {
-  label: string;
-  href?: string;
-};
-
-export type CoverArt = "interface" | "orbit" | "signal";
-
-export type Project = {
-  title: string;
-  type: string;
-  role: string;
-  year: string;
-  result: string;
-  description: string;
-  tags: string[];
-  href?: string;
-  /** Path inside /public, e.g. "/projects/one.png". Replaces the cover art. */
-  image?: string;
-  imageAlt?: string;
-  cover: CoverArt;
-};
-
-export type EventSession = {
-  speaker: string;
-  title: string;
-  summary?: string;
-};
-
-export type EventItem = {
-  title: string;
-  /** Optional subtitle or session theme, e.g. from the event poster. */
-  topic?: string;
-  type: string;
-  role: string;
-  date: string;
-  /** Optional start/end time, e.g. "9:30 AM - 12:30 PM". */
-  time?: string;
-  location: string;
-  description: string;
-  /** Optional guest speaker sessions shown before the write-up. */
-  sessions?: EventSession[];
-  /** Personal recap paragraphs displayed in the event write-up section. */
-  writeup?: string[];
-  tags?: string[];
-  /** Single poster or photo inside /public, e.g. "/events/event.avif". */
-  image?: string;
-  imageAlt?: string;
-  /** Optional multiple photos (e.g. landscape event shots) rendered as a gallery. */
-  images?: { src: string; alt: string }[];
-  /** Highlights the event at the top of the section with the featured template. */
-  featured?: boolean;
-  href?: string;
-};
-
-export type Certification = {
-  title: string;
-  issuer: string;
-  date: string;
-  credentialId?: string;
-  href?: string;
-};
-
-export type SiteContent = {
-  handle: string;
-  description: string;
-  greeting: string;
-  headline: string;
-  pitch: string;
-  facts: string[];
-  /** e.g. "you@example.com" */
-  email?: string;
-  socials: SiteLink[];
-  resume: { caption: string; href?: string };
-  projects: Project[];
-  bio: string[];
-  stats: { value: string; label: string }[];
-  stack: { group: string; items: string[] }[];
-  events: EventItem[];
-  certifications: Certification[];
-  closing: string;
-};
+import type { SiteContent } from "./types";
 
 export const site: SiteContent = {
   handle: "codewithluis",
@@ -106,9 +27,9 @@ export const site: SiteContent = {
       href: "https://www.linkedin.com/in/luis-martin-aquino-38354a329/",
     },
   ],
-  resume: {
-    caption: "[Add a PDF to /public]",
-    href: undefined, // e.g. "/resume.pdf"
+  portrait: {
+    src: "/luis-martin-aquino.png",
+    alt: "Portrait of Luis Martin Aquino wearing a dark dress shirt and a patterned tie.",
   },
 
   projects: [
@@ -198,8 +119,13 @@ export const site: SiteContent = {
    *     "Optional second paragraph with highlights or next steps.",
    *   ],
    *   tags: ["Topic", "Community"],
-   *   image: "/events/event-slug.avif",
-   *   imageAlt: "Short description of the event photo or poster.",
+   *   photos: [
+   *     {
+   *       src: "/events/event-slug.avif",
+   *       alt: "Short description of the event photo or poster.",
+   *       shape: "square", // Optional: for posters. Photos default to landscape
+   *     },
+   *   ],
    *   featured: true, // Optional: pin to the featured showcase
    *   href: "https://example.com/recap", // Optional external link
    * },
@@ -252,7 +178,7 @@ export const site: SiteContent = {
         "[Add your event write-up here — what drew you to this year-end gathering, key takeaways from the sessions, and what stood out most.]",
       ],
       tags: ["AI Agents", "Data Security", "Azure", "Microsoft Foundry"],
-      images: [
+      photos: [
         {
           src: "/events/ai-unwrapped-2026.jpg",
           alt: "Group photo of AI Unwrapped: Agents, Data & Intelligence attendees gathered in front of the Microsoft sign.",
@@ -275,7 +201,7 @@ export const site: SiteContent = {
         "[Optional second paragraph — favorite moments, people you connected with, or how you plan to apply what you learned.]",
       ],
       tags: ["Claude Code", "AI Engineering", "Meet-up"],
-      images: [
+      photos: [
         {
           src: "/events/ai-pilipinas-meetup-33-group.jpg",
           alt: "Group photo of AI Pilipinas Meetup #33 attendees at iACADEMY Makati.",
@@ -303,9 +229,13 @@ export const site: SiteContent = {
         "[Optional second paragraph — favorite moments, people you connected with, or how you plan to apply what you learned.]",
       ],
       tags: ["AI Workflow", "UX", "Product Management", "Tech"],
-      image: "/events/fusespark-meetup-philippines.avif",
-      imageAlt:
-        "FuseSpark Meet-up Philippines poster: AI Workflow — The New Speed of Building, July 11 at Zero-Ten Park, Makati, featuring Aldrich Tan, Naveen Kumar, Richard Parayno, and John Soriano.",
+      photos: [
+        {
+          src: "/events/fusespark-meetup-philippines.avif",
+          alt: "FuseSpark Meet-up Philippines poster: AI Workflow — The New Speed of Building, July 11 at Zero-Ten Park, Makati, featuring Aldrich Tan, Naveen Kumar, Richard Parayno, and John Soriano.",
+          shape: "square",
+        },
+      ],
       featured: true,
     },
     {
@@ -336,6 +266,4 @@ export const site: SiteContent = {
       date: "[Year]",
     },
   ],
-
-  closing: "let's build something.",
 };
