@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# codewithluis
 
-## Getting Started
+The personal portfolio of **Luis Martin Aquino**, a full-stack developer and BS Information Technology student at the Polytechnic University of the Philippines, Sta. Maria campus.
 
-First, run the development server:
+I build web and mobile apps for public offices, schools and student organizations. I'm working toward cloud engineering and agentic AI development.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Pages
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Page | What's inside |
+| --- | --- |
+| Home | A short introduction and ways to reach me |
+| Work | Selected projects, with my role and the tools used |
+| About | My background, what I study and where I'm heading |
+| Stack | The languages, frameworks and platforms I build with |
+| Events | Meet-ups, community gatherings and talks I've taken part in |
+| Certifications | Training and credentials from Cisco, AWS and Salesforce |
+| Contact | Email, GitHub and LinkedIn |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Selected work
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **[eLINGAP](https://github.com/AquinoLuisMartin/eLINGAP)**: a staff portal for the Office of the Senior Citizens Affairs in Santa Maria, Bulacan. It brings senior citizen records, ID issuance, benefit payouts and SMS notifications into one workspace. Capstone project, successfully defended in December 2026. _Laravel, Livewire, PostgreSQL, Tailwind CSS_
+- **[Verifi](https://github.com/AquinoLuisMartin/Verifi)**: a mobile app that brings financial transparency to student organizations at PUP Sta. Maria, with report tracking, document verification and an AI assistant. _Flutter, Node.js, SQLite, Gemini_
+- **[PIMS](https://github.com/AquinoLuisMartin/pims-project-smartbridge)**: a student records app where deleted records can always be restored. _React, Express, MongoDB, JWT_
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** React, Next.js, TypeScript, Tailwind CSS, Flutter
+- **Backend:** Laravel, Livewire, Node.js, Express, Python
+- **Data, cloud and AI:** PostgreSQL, MySQL, MongoDB, Amazon ECS, Model Context Protocol
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site is monochrome and led by typography, with pixel-style headings and small monospace labels. It has light and dark themes, adapts to phones, tablets and desktops, and respects reduced-motion settings. Photos include alt text for screen readers.
 
-## Deploy on Vercel
+Built with Next.js, React, TypeScript and Tailwind CSS.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: [luismartinaquino1@gmail.com](mailto:luismartinaquino1@gmail.com)
+- GitHub: [AquinoLuisMartin](https://github.com/AquinoLuisMartin)
+- LinkedIn: [Luis Martin Aquino](https://www.linkedin.com/in/luis-martin-aquino-38354a329/)
